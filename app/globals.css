@@ -121,13 +121,5 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-/* CSS-driven entrances: visible in server HTML, no hydration wait (good for LCP) */
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes settle-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
-.page-fade { animation: fade-in 350ms ease-out both; }
-.rise-in { animation: rise-in 600ms var(--ease-soft) both; }
-.settle-in { animation: settle-in 1000ms var(--ease-soft) both; }
-@media (prefers-reduced-motion: reduce) {
-  .page-fade, .rise-in, .settle-in { animation: none; }
-}
+/* Entrance animations disabled: content renders static for a clean, instant mobile scroll */
+.page-fade, .rise-in, .settle-in { animation: none; }
